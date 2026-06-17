@@ -1651,6 +1651,20 @@ int QTableView::verticalOffset() const
 */
 QModelIndex QTableView::moveCursor(CursorAction cursorAction, Qt::KeyboardModifiers modifiers)
 {
+    QModelIndex current = currentIndex();
+    return moveCursor(cursorAction, modifiers, current);
+}
+
+/*!
+    \fn QModelIndex QTableView::moveCursor(CursorAction cursorAction, Qt::KeyboardModifiers modifiers)
+
+    Moves the cursor in accordance with the given \a cursorAction, using the
+    information provided by the \a modifiers.
+
+    \sa QAbstractItemView::CursorAction
+*/
+QModelIndex QTableView::moveCursor(CursorAction cursorAction, Qt::KeyboardModifiers modifiers, const QModelIndex &current)
+{
     Q_D(QTableView);
     Q_UNUSED(modifiers);
 
@@ -1666,8 +1680,6 @@ QModelIndex QTableView::moveCursor(CursorAction cursorAction, Qt::KeyboardModifi
 
     if (bottom == -1 || right == -1)
         return QModelIndex(); // model is empty
-
-    QModelIndex current = currentIndex();
 
     if (!current.isValid()) {
         int row = 0;

@@ -91,7 +91,7 @@ public:
 #endif
     ~QCompleter() override;
 
-    void setWidget(QWidget *widget);
+    virtual void setWidget(QWidget *widget);
     QWidget *widget() const;
 
     void setModel(QAbstractItemModel *c);
@@ -104,7 +104,7 @@ public:
     Qt::MatchFlags filterMode() const;
 
     QAbstractItemView *popup() const;
-    void setPopup(QAbstractItemView *popup);
+    virtual void setPopup(QAbstractItemView *popup);
 
     void setCaseSensitivity(Qt::CaseSensitivity caseSensitivity);
     Qt::CaseSensitivity caseSensitivity() const;
@@ -135,13 +135,14 @@ public:
     QString completionPrefix() const;
 
 public Q_SLOTS:
-    void setCompletionPrefix(const QString &prefix);
-    void complete(const QRect& rect = QRect());
-    void setWrapAround(bool wrap);
+    virtual void setCompletionPrefix(const QString &prefix);
+    virtual void complete(const QRect& rect = QRect());
+    virtual void setWrapAround(bool wrap);
 
 public:
     virtual QString pathFromIndex(const QModelIndex &index) const;
     virtual QStringList splitPath(const QString &path) const;
+    virtual void showPopup(const QRect&);
 
 protected:
     bool eventFilter(QObject *o, QEvent *e) override;

@@ -95,7 +95,7 @@ public:
     QRect popupRect;
     bool hiddenBecauseNoMatch;
 
-    void showPopup(const QRect&);
+    // void showPopup(const QRect&);
     void _q_complete(QModelIndex, bool = false);
     void _q_completionSelected(const QItemSelection&);
     void _q_autoResizePopup();

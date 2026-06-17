@@ -936,11 +936,17 @@ void QCompleterPrivate::_q_autoResizePopup()
 {
     if (!popup || !popup->isVisible())
         return;
-    showPopup(popupRect);
+    //showPopup(popupRect);
+    Q_Q(QCompleter);
+    q->showPopup(popupRect);
 }
 
-void QCompleterPrivate::showPopup(const QRect& rect)
+void QCompleter::showPopup(const QRect& rect)
 {
+    Q_D(QCompleter);
+    auto widget = d->widget;
+    auto popup = d->popup;
+    auto maxVisibleItems = d->maxVisibleItems;
     const QRect screen = QDesktopWidgetPrivate::availableGeometry(widget);
     Qt::LayoutDirection dir = widget->layoutDirection();
     QPoint pos;
@@ -1559,7 +1565,8 @@ void QCompleter::complete(const QRect& rect)
     if (d->mode == QCompleter::UnfilteredPopupCompletion)
         d->setCurrentIndex(idx, false);
 
-    d->showPopup(rect);
+    // d->showPopup(rect);
+    showPopup(rect);
     d->popupRect = rect;
 }
 
